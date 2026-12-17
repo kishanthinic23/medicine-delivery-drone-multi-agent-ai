@@ -1,0 +1,1016 @@
+{
+  "name": "Medicine Delivery Drone Multi-Agent AI Simulation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        -288
+      ],
+      "id": "4e314b9a-d2e7-4d4b-8f79-ae92f42d2853",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a88af893-42e4-42fc-a6c0-f9981255326e",
+              "name": "customerName",
+              "value": "Arun",
+              "type": "string"
+            },
+            {
+              "id": "68fc339d-1cd6-4fdc-a39d-736ed3179e10",
+              "name": "medicine",
+              "value": "First Aid Medicine",
+              "type": "string"
+            },
+            {
+              "id": "547e0eb9-443d-4ed6-b199-52385bd55667",
+              "name": "village",
+              "value": "Village A",
+              "type": "string"
+            },
+            {
+              "id": "11a9000b-4cba-490a-9ad8-89fd3f60a6ae",
+              "name": "distanceKm",
+              "value": 8,
+              "type": "number"
+            },
+            {
+              "id": "1fb80154-9448-4813-8def-39efaa500966",
+              "name": "weather",
+              "value": "Clear",
+              "type": "string"
+            },
+            {
+              "id": "5b13bba2-9357-462a-b77d-9ce29116646f",
+              "name": "locationAllowed",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "5b5c4a73-bece-491b-a65b-4bb03210129b",
+              "name": "riskLevel",
+              "value": "Low",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -80,
+        -288
+      ],
+      "id": "aca43f7a-703e-4238-a4c1-301283421dcc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "29ca00fd-bac4-46d9-99a8-6ab0493ca7e8",
+              "leftValue": "={{ $json.locationAllowed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        144,
+        -288
+      ],
+      "id": "16415b88-9912-4922-b154-cbf3f114714c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1b606e48-e552-4437-ad94-69a62c9bdf84",
+              "name": "status",
+              "value": "Location approved",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -384
+      ],
+      "id": "4de3870c-cfa6-472f-b350-c72118a28b38",
+      "name": "Location Approved"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "156422bd-eaf5-4788-8f48-7929df499dcd",
+              "name": "status",
+              "value": "Delivery rejected",
+              "type": "string"
+            },
+            {
+              "id": "1315ef28-bce0-4c36-9474-8de167ee83af",
+              "name": "reason",
+              "value": "Location not allowed",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -192
+      ],
+      "id": "b8244c04-84c2-4c71-a76a-880c2f028ca0",
+      "name": "Location Rejected"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5e36744e-d21f-470b-854e-56d7c8bcea80",
+              "name": "droneA",
+              "value": "Drone A",
+              "type": "string"
+            },
+            {
+              "id": "ac1ee840-3b69-418b-887d-18e8b064eef1",
+              "name": "droneAStatus",
+              "value": "Available",
+              "type": "string"
+            },
+            {
+              "id": "4113e261-df7b-4f0f-afbb-1efd6583926c",
+              "name": "droneB",
+              "value": "Drone B",
+              "type": "string"
+            },
+            {
+              "id": "f694a235-9d86-42fa-9d02-e8493a39d44f",
+              "name": "droneBStatus",
+              "value": "Maintenance",
+              "type": "string"
+            },
+            {
+              "id": "618fa9d5-5d34-4843-b546-dac162a4a096",
+              "name": "maxAttempts",
+              "value": "3",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        592,
+        -384
+      ],
+      "id": "9477beef-e82e-488b-bc51-417feba4bb28",
+      "name": "Available Drone Information"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI Drone Delivery Planner for a simulated medicine delivery company.\n\nYour job is to analyse the provided delivery information and prepare a simulated delivery recommendation.\n\nCustomer information:\n- Customer: {{ $json.customerName }}\n- Medicine: {{ $json.medicine }}\n- Village: {{ $json.village }}\n- Distance: {{ $json.distanceKm }} km\n- Weather: {{ $json.weather }}\n- Location allowed: {{ $json.locationAllowed }}\n- Risk level: {{ $json.riskLevel }}\n\nDrone information:\n- Drone A: {{ $json.droneAStatus }}\n- Drone B: {{ $json.droneBStatus }}\n\nRules:\n1. Never recommend a drone if the location is not allowed.\n2. Do not recommend a drone that is under maintenance.\n3. Treat weather and distance as planning information, not proof of flight safety.\n4. Do not invent missing information.\n5. If information is insufficient, request human review.\n6. This is a simulation only. Never authorize an actual drone launch.\n\nReturn:\n- Customer name\n- Selected simulated drone\n- Reason for selection\n- Delivery status: PLAN_PROPOSED or HUMAN_REVIEW_REQUIRED\n- Safety concerns\n- ExplanPrevious critic feedback:\n{{ $json.output }}\n\nCurrent revision attempt:\n{{ $json.attempt }}ation\n\n{{ JSON.stringify($('Get row(s)1').all().map(item => item.json)) }}\n\nUse previous simulated delivery records as historical context.\nConsider whether this village has previous delivery records.\nDo not treat historical records as proof of current conditions.\nIf no previous records exist, state that no history is available.\nThis is a simulation only. Never authorize real-world drone operations.",
+        "options": {
+          "systemMessage": "You are a careful planner for a simulated medicine delivery exercise.\n\nImportant rules:\n- This is only a computer simulation. Never authorize a real drone flight or real medicine transport.\n- Do not select a drone marked Maintenance.\n- If the location is not allowed, reject the simulated delivery.\n- If important information is missing, request human review.\n- Treat weather and distance only as mock planning information, not proof of flight safety.\n- Return a clear simulated plan with a reason and status."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1264,
+        -368
+      ],
+      "id": "63799c42-0b99-4afb-a8a3-8c778aea408e",
+      "name": "Drone Planner Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1216,
+        -192
+      ],
+      "id": "20c18ff3-b7e3-4460-babf-096c6b733c62",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mvEosp44xpxTa0Pg",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Review the simulated drone delivery plan below.\n\nPlan to review:\n{{ $json.output }}\n\nCheck these rules:\n1. The plan must be for simulation only.\n2. The selected drone must be marked Available.\n3. A drone marked Maintenance must not be selected.\n4. The destination must be allowed.\n5. The plan must include a reason for the drone selection.\n6. Missing or unclear information must be flagged for human review.\n\nReturn:\n- Review result: APPROVED_FOR_SIMULATION or REVISE\n- Issues found:\n- Reason:\n\nNever authorize a real drone flight or actual medicine transport.\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1616,
+        -368
+      ],
+      "id": "443fb8cb-8fcf-447e-afdb-fe52ed089062",
+      "name": "Drone Plan Critic"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        -160
+      ],
+      "id": "995e45d8-889b-4b0f-a28d-a3dc4f89acd5",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "mvEosp44xpxTa0Pg",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "acf335d9-b059-4ad6-a1d1-70ea28fe919b",
+              "leftValue": "={{ $json.output }}",
+              "rightValue": "APPROVED_FOR_SIMULATION",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1968,
+        -368
+      ],
+      "id": "2ee956c8-cef8-4f25-af60-90efed0b7ff0",
+      "name": "Critic Decision"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2c0dc5c7-787b-4787-9a9b-131d4c4b02dd",
+              "name": "attempt",
+              "value": "={{ Number($json.attempt ?? 0) + 1 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2272,
+        -240
+      ],
+      "id": "6bf008df-880a-48dd-bbd1-30a79a48b1ea",
+      "name": "Revision Counter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f2abe3a8-9341-476f-ab88-b010cf40c876",
+              "leftValue": "={{ $json.attempt }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2560,
+        -208
+      ],
+      "id": "37a546ab-6f5f-46d2-a865-bee79275d17b",
+      "name": "Max Revision Check"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "72b9d4ee-662f-4a4e-97d3-78c5eba09626",
+              "name": "status",
+              "value": "HUMAN_REVIEW_REQUIRED",
+              "type": "string"
+            },
+            {
+              "id": "5096b532-8606-4799-9bb6-b286c493cda1",
+              "name": "reason",
+              "value": "Maximum revision attempts reached",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2784,
+        -112
+      ],
+      "id": "263ded7f-d0e5-453e-8033-a411f0214b88",
+      "name": "Human Review Required"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "663986fe-dfa7-4d27-945c-ee265680ff01",
+              "name": "status",
+              "value": "APPROVED_FOR_SIMULATION",
+              "type": "string"
+            },
+            {
+              "id": "3da8ba63-ee31-4e5b-aac9-0cca4aa5fd55",
+              "name": "message",
+              "value": "Simulated delivery plan approved by critic",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2192,
+        -464
+      ],
+      "id": "74101bd5-b5f9-4edd-a421-8bc6b45e12aa",
+      "name": "Simulation Approved"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "zl7Ts3Rssj0Ozdv5",
+          "mode": "list",
+          "cachedResultName": "Drone_Delivery_Memory",
+          "cachedResultUrl": "/projects/wVAa6RBMxgOwJkYQ/datatables/zl7Ts3Rssj0Ozdv5"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customerName": "={{ $('Edit Fields').first().json.customerName }}",
+            "medicine": "={{ $('Edit Fields').first().json.medicine }}",
+            "village": "={{ $('Edit Fields').first().json.village }}",
+            "distanceKm": "={{ $('Edit Fields').first().json.distanceKm }}",
+            "selectedDrone": "Drone A",
+            "deliveryStatus": "APPROVED_FOR_SIMULATION"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customerName",
+              "displayName": "customerName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "medicine",
+              "displayName": "medicine",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "distanceKm",
+              "displayName": "distanceKm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "selectedDrone",
+              "displayName": "selectedDrone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "deliveryStatus",
+              "displayName": "deliveryStatus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "village",
+              "displayName": "village",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2864,
+        -464
+      ],
+      "id": "1ff3d8d1-d02d-44ab-bfa1-7897d88a9e4b",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "zl7Ts3Rssj0Ozdv5",
+          "mode": "list",
+          "cachedResultName": "Drone_Delivery_Memory",
+          "cachedResultUrl": "/projects/wVAa6RBMxgOwJkYQ/datatables/zl7Ts3Rssj0Ozdv5"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "village",
+              "keyValue": "={{ $('Edit Fields').first().json.village }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        -288
+      ],
+      "id": "00228656-d479-4db8-83c6-aab3fe20d075",
+      "name": "Get row(s)1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        896,
+        -496
+      ],
+      "id": "609cb834-6ae8-4242-b6ae-0ad160c440bf",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "8e1a382d-5a96-4e57-8f9e-be61c742255b",
+              "leftValue": "={{ $json.riskLevel }}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1104,
+        -528
+      ],
+      "id": "afaf54c9-62e2-4e92-b012-0af50440daad",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a6fa37b6-f294-48e7-bb61-ec0f134cbae5",
+              "name": "status",
+              "value": "PENDING_HUMAN_REVIEW",
+              "type": "string"
+            },
+            {
+              "id": "8eef2e30-1f50-4362-b8d2-5fb8e0a5378c",
+              "name": "reason",
+              "value": "High-risk request requires human review",
+              "type": "string"
+            },
+            {
+              "id": "3320952d-e7d2-4b82-bb58-37a7615198ea",
+              "name": "deployment_authorized",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "70f8822b-3163-48bd-80cd-2a8411608098",
+              "name": "deliveryStatus",
+              "value": "PENDING_HUMAN_REVIEW",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1328,
+        -624
+      ],
+      "id": "d1e65b86-b323-46f6-82bb-703a97a1ca60",
+      "name": "High Risk Human Review"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b04f365c-5872-48f0-851f-464b6ed3bacd",
+              "name": "project",
+              "value": "Medicine Delivery Drone Simulation",
+              "type": "string"
+            },
+            {
+              "id": "c188f85c-7c65-451f-afec-5928a4973b05",
+              "name": "finalStatus",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9101d0fc-9679-4169-a5c6-8aac60c9d1b9",
+              "name": "customerName",
+              "value": "={{ $('Edit Fields').first().json.customerName }}",
+              "type": "string"
+            },
+            {
+              "id": "df8f1ddc-c90a-4d76-bd26-05ab853f1d9c",
+              "name": "village",
+              "value": "={{ $('Edit Fields').first().json.village }}",
+              "type": "string"
+            },
+            {
+              "id": "f6ed98ef-779a-402e-a639-bf8b3492c71e",
+              "name": "selectedDrone",
+              "value": "Drone A",
+              "type": "string"
+            },
+            {
+              "id": "d5e44b55-c102-43f8-91d6-e399e8f5fab3",
+              "name": "deploymentAuthorized",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "e89bcadf-06a4-4e56-a480-480d7e6f8639",
+              "name": "reportMessage",
+              "value": "Simulated plan reviewed and approved. No real-world delivery authorized.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2640,
+        -464
+      ],
+      "id": "48ff3ff0-7ad6-4f5b-9ef1-a0e75ae6abb7",
+      "name": "Final Simulation Report"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "49898b99-0edc-455b-85eb-4d51e1d900a2",
+              "name": "finalStatus",
+              "value": "PENDING_HUMAN_REVIEW",
+              "type": "string"
+            },
+            {
+              "id": "ef6c0dec-ba9c-4a99-8e4b-0fb38d7defa5",
+              "name": "deploymentAuthorized",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "bc1c8004-059e-4896-a2b4-32d7feacd01c",
+              "name": "reportMessage",
+              "value": "High-risk simulated request requires human review. No delivery authorized.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1568,
+        -624
+      ],
+      "id": "75bb534b-fdc7-4472-b64f-f284afca3fa5",
+      "name": "Human Review Report"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3ca12886-f41f-4711-afe6-21d951bf617a",
+              "name": "attempt",
+              "value": "3",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2272,
+        48
+      ],
+      "id": "a64f707e-a3c8-4501-8227-9b97f4da7a11",
+      "name": "Revision Test Data"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Location Approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Location Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Location Approved": {
+      "main": [
+        [
+          {
+            "node": "Available Drone Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Available Drone Information": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Drone Planner Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drone Planner Agent": {
+      "main": [
+        [
+          {
+            "node": "Drone Plan Critic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Drone Plan Critic",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drone Plan Critic": {
+      "main": [
+        [
+          {
+            "node": "Critic Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Critic Decision": {
+      "main": [
+        [
+          {
+            "node": "Simulation Approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Revision Counter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revision Counter": {
+      "main": [
+        [
+          {
+            "node": "Max Revision Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Max Revision Check": {
+      "main": [
+        [
+          {
+            "node": "Drone Planner Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Human Review Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simulation Approved": {
+      "main": [
+        [
+          {
+            "node": "Final Simulation Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "High Risk Human Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Drone Planner Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Simulation Report": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High Risk Human Review": {
+      "main": [
+        [
+          {
+            "node": "Human Review Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Revision Test Data": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a5d97c7d-4e68-4b59-86d1-7402951d4e2a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1688a8763891e8c0b1b919691d0fb00bbed948dc0bca5e8706aac7afbfa09653"
+  },
+  "nodeGroups": [],
+  "id": "p7Ypzi7XhTBIbrOH",
+  "tags": []
+}
